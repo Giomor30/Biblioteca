@@ -50,17 +50,17 @@ class Libro {
      * Crear un nuevo libro
      */
     public function create($data) {
-        $sql = "INSERT INTO libros (titulo, isbn, autor_id, editorial, año_publicacion, categoria, descripcion, ejemplares_totales, ejemplares_disponibles, ubicacion, estado) 
+        $sql = "INSERT INTO libros (titulo, autor_id, editorial, año_publicacion, categoria, descripcion, imagen_url, ejemplares_totales, ejemplares_disponibles, ubicacion, estado) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
             $data['titulo'],
-            $data['isbn'] ?? null,
             $data['autor_id'],
             $data['editorial'] ?? null,
             $data['año_publicacion'] ?? null,
             $data['categoria'] ?? null,
             $data['descripcion'] ?? null,
+            $data['imagen_url'] ?? null,
             $data['ejemplares_totales'] ?? 1,
             $data['ejemplares_disponibles'] ?? $data['ejemplares_totales'] ?? 1,
             $data['ubicacion'] ?? null,
@@ -72,16 +72,16 @@ class Libro {
      * Actualizar un libro
      */
     public function update($id, $data) {
-        $sql = "UPDATE libros SET titulo = ?, isbn = ?, autor_id = ?, editorial = ?, año_publicacion = ?, categoria = ?, descripcion = ?, ejemplares_totales = ?, ejemplares_disponibles = ?, ubicacion = ?, estado = ? WHERE id = ?";
+        $sql = "UPDATE libros SET titulo = ?, autor_id = ?, editorial = ?, año_publicacion = ?, categoria = ?, descripcion = ?, imagen_url = ?, ejemplares_totales = ?, ejemplares_disponibles = ?, ubicacion = ?, estado = ? WHERE id = ?";
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
             $data['titulo'],
-            $data['isbn'] ?? null,
             $data['autor_id'],
             $data['editorial'] ?? null,
             $data['año_publicacion'] ?? null,
             $data['categoria'] ?? null,
             $data['descripcion'] ?? null,
+            $data['imagen_url'] ?? null,
             $data['ejemplares_totales'],
             $data['ejemplares_disponibles'],
             $data['ubicacion'] ?? null,

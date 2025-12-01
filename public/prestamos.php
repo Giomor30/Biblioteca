@@ -35,6 +35,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mensaje = 'Error al crear el préstamo';
             $tipoMensaje = 'error';
         }
+    } elseif (isset($_POST['aprobar_solicitud'])) {
+        $id = $_POST['id'];
+        if ($prestamoModel->aprobarSolicitud($id, getUsuarioActual()['id'])) {
+            $mensaje = 'Solicitud aprobada exitosamente';
+            $tipoMensaje = 'success';
+        } else {
+            $mensaje = 'Error al aprobar la solicitud';
+            $tipoMensaje = 'error';
+        }
+    } elseif (isset($_POST['rechazar_solicitud'])) {
+        $id = $_POST['id'];
+        $observaciones = $_POST['observaciones_rechazo'] ?? null;
+        if ($prestamoModel->rechazarSolicitud($id, $observaciones)) {
+            $mensaje = 'Solicitud rechazada';
+            $tipoMensaje = 'success';
+        } else {
+            $mensaje = 'Error al rechazar la solicitud';
+            $tipoMensaje = 'error';
+        }
     } elseif (isset($_POST['devolver'])) {
         $id = $_POST['id'];
         $observaciones = $_POST['observaciones_devolucion'] ?? null;
@@ -51,6 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $prestamos = $prestamoModel->getAll();
 $prestamosActivos = $prestamoModel->getActivos();
+$solicitudesPendientes = $prestamoModel->getSolicitados();
 $librosDisponibles = $libroModel->getDisponibles();
 $usuarios = $usuarioModel->getAll();
 $usuarioActual = getUsuarioActual();
@@ -80,6 +100,53 @@ $fechaDevolucion = date('Y-m-d', strtotime('+15 days'));
 
         <?php if ($mensaje): ?>
             <div class="alert alert-<?php echo $tipoMensaje; ?>"><?php echo htmlspecialchars($mensaje); ?></div>
+        <?php endif; ?>
+
+        <!-- Solicitudes Pendientes -->
+        <?php if (!empty($solicitudesPendientes)): ?>
+            <div class="table-container" style="margin-bottom: 20px; border-left: 4px solid #ffc107;">
+                <h2>⏳ Solicitudes Pendientes (<?php echo count($solicitudesPendientes); ?>)</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Libro</th>
+                            <th>Usuario</th>
+                            <th>Email</th>
+                            <th>Fecha Solicitud</th>
+                            <th>Devolución Esperada</th>
+                            <th>Observaciones</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($solicitudesPendientes as $solicitud): ?>
+                            <tr>
+                                <td><?php echo $solicitud['id']; ?></td>
+                                <td><strong><?php echo htmlspecialchars($solicitud['libro_titulo']); ?></strong></td>
+                                <td><?php echo htmlspecialchars($solicitud['usuario_nombre']); ?></td>
+                                <td><?php echo htmlspecialchars($solicitud['usuario_email']); ?></td>
+                                <td><?php echo date('d/m/Y', strtotime($solicitud['fecha_prestamo'])); ?></td>
+                                <td><?php echo date('d/m/Y', strtotime($solicitud['fecha_devolucion_esperada'])); ?></td>
+                                <td style="max-width: 200px; font-size: 0.85em; color: #666;">
+                                    <?php echo htmlspecialchars($solicitud['observaciones'] ?? '-'); ?>
+                                </td>
+                                <td>
+                                    <form method="POST" action="" style="display: inline;">
+                                        <input type="hidden" name="id" value="<?php echo $solicitud['id']; ?>">
+                                        <button type="submit" name="aprobar_solicitud" class="btn btn-primary" style="padding: 5px 10px; font-size: 0.85em;">✅ Aprobar</button>
+                                    </form>
+                                    <form method="POST" action="" style="display: inline;">
+                                        <input type="hidden" name="id" value="<?php echo $solicitud['id']; ?>">
+                                        <input type="text" name="observaciones_rechazo" placeholder="Motivo del rechazo" style="padding: 3px; font-size: 0.85em; width: 150px; margin-right: 5px;">
+                                        <button type="submit" name="rechazar_solicitud" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.85em;" onclick="return confirm('¿Rechazar esta solicitud?');">❌ Rechazar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
         <?php endif; ?>
 
         <!-- Formulario de Nuevo Préstamo -->
@@ -138,21 +205,22 @@ $fechaDevolucion = date('Y-m-d', strtotime('+15 days'));
         <div class="table-container" style="margin-bottom: 20px;">
             <h2>Préstamos Activos (<?php echo count($prestamosActivos); ?>)</h2>
             <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Libro</th>
-                        <th>Usuario</th>
-                        <th>Fecha Préstamo</th>
-                        <th>Fecha Devolución</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Libro</th>
+                            <th>Usuario</th>
+                            <th>Fecha Préstamo</th>
+                            <th>Fecha Devolución</th>
+                            <th>Observaciones</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
                 <tbody>
                     <?php if (empty($prestamosActivos)): ?>
                         <tr>
-                            <td colspan="7" style="text-align: center; color: #666;">No hay préstamos activos</td>
+                            <td colspan="8" style="text-align: center; color: #666;">No hay préstamos activos</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($prestamosActivos as $prestamo): ?>
@@ -170,6 +238,9 @@ $fechaDevolucion = date('Y-m-d', strtotime('+15 days'));
                                     <span style="color: <?php echo $color; ?>; font-weight: bold;">
                                         <?php echo htmlspecialchars($prestamo['fecha_devolucion_esperada']); ?>
                                     </span>
+                                </td>
+                                <td style="max-width: 200px; font-size: 0.85em; color: #666;">
+                                    <?php echo htmlspecialchars($prestamo['observaciones'] ?? '-'); ?>
                                 </td>
                                 <td>
                                     <?php
@@ -208,13 +279,14 @@ $fechaDevolucion = date('Y-m-d', strtotime('+15 days'));
                         <th>Fecha Préstamo</th>
                         <th>Fecha Devolución Esperada</th>
                         <th>Fecha Devolución Real</th>
+                        <th>Observaciones</th>
                         <th>Estado</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (empty($prestamos)): ?>
                         <tr>
-                            <td colspan="7" style="text-align: center; color: #666;">No hay préstamos registrados</td>
+                            <td colspan="8" style="text-align: center; color: #666;">No hay préstamos registrados</td>
                         </tr>
                     <?php else: ?>
                         <?php foreach ($prestamos as $prestamo): ?>
@@ -225,6 +297,9 @@ $fechaDevolucion = date('Y-m-d', strtotime('+15 days'));
                                 <td><?php echo htmlspecialchars($prestamo['fecha_prestamo']); ?></td>
                                 <td><?php echo htmlspecialchars($prestamo['fecha_devolucion_esperada']); ?></td>
                                 <td><?php echo htmlspecialchars($prestamo['fecha_devolucion_real'] ?? '-'); ?></td>
+                                <td style="max-width: 200px; font-size: 0.85em; color: #666;">
+                                    <?php echo htmlspecialchars($prestamo['observaciones'] ?? '-'); ?>
+                                </td>
                                 <td>
                                     <?php
                                     $estadoColor = [

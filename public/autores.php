@@ -4,6 +4,7 @@
  */
 require_once __DIR__ . '/../config/auth.php';
 verificarAutenticacion();
+verificarRol(['Administrador', 'Bibliotecario']);
 
 require_once __DIR__ . '/../models/Autor.php';
 

@@ -1,8 +1,22 @@
 <?php
-/**
- * Página de Login
- */
-session_start();
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+ini_set('log_errors', 1);
+
+// Capturar errores fatales
+register_shutdown_function(function() {
+    $error = error_get_last();
+    if ($error !== NULL && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR])) {
+        echo "<h1>Error Fatal Detectado</h1>";
+        echo "<pre>" . print_r($error, true) . "</pre>";
+    }
+});
+
+try {
+    session_start();
+} catch (Exception $e) {
+    die("Error al iniciar sesión: " . $e->getMessage());
+}
 
 // Si ya está logueado, redirigir al dashboard
 if (isset($_SESSION['usuario_id'])) {
@@ -10,7 +24,11 @@ if (isset($_SESSION['usuario_id'])) {
     exit;
 }
 
-require_once __DIR__ . '/../models/Usuario.php';
+try {
+    require_once __DIR__ . '/../models/Usuario.php';
+} catch (Exception $e) {
+    die("Error al cargar modelo Usuario: " . $e->getMessage() . "<br>Ruta: " . __DIR__ . '/../models/Usuario.php');
+}
 
 $error = '';
 

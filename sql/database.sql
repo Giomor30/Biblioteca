@@ -95,7 +95,7 @@ CREATE TABLE IF NOT EXISTS prestamos (
 -- ============================================
 
 -- Usuario Administrador por defecto
--- Password: admin123 (debes cambiarlo después)
+-- Password: admin123 
 -- Hash generado con password_hash() de PHP
 INSERT INTO usuarios (nombre, email, password, rol, activo) VALUES
 ('Administrador', 'admin@biblioteca.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrador', 1)
