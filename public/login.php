@@ -61,13 +61,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Biblioteca Digital</title>
+    <title>Login - MiBiblio</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
     <div class="login-container">
         <div class="login-box">
-            <h1>📚 Biblioteca Digital</h1>
+            <h1>📚 MiBiblio</h1>
             <h2>Iniciar Sesión</h2>
             
             <?php if ($error): ?>
