@@ -1,8 +1,4 @@
 <?php
-/**
- * Página de Reportes
- * Generación de reportes en PDF
- */
 require_once __DIR__ . '/../config/auth.php';
 verificarAutenticacion();
 verificarRol(['Administrador', 'Bibliotecario']);
@@ -10,6 +6,7 @@ verificarRol(['Administrador', 'Bibliotecario']);
 require_once __DIR__ . '/../models/Prestamo.php';
 require_once __DIR__ . '/../models/Libro.php';
 require_once __DIR__ . '/../models/Usuario.php';
+require_once __DIR__ . '/../config/pdf.php';
 
 $prestamoModel = new Prestamo();
 $libroModel = new Libro();
@@ -17,48 +14,34 @@ $usuarioModel = new Usuario();
 
 $usuarioActual = getUsuarioActual();
 
-// Procesar solicitud de reporte
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generar_reporte'])) {
     $tipoReporte = $_POST['tipo_reporte'] ?? 'mensual';
     $mes = $_POST['mes'] ?? date('m');
     $año = $_POST['año'] ?? date('Y');
-
-    // Aquí iría la lógica para generar el PDF
-    // Necesitarás instalar una librería como FPDF o TCPDF
-    // Ejemplo con FPDF (requiere: composer require setasign/fpdf)
     
-    generarReportePDF($tipoReporte, $mes, $año, $prestamoModel, $libroModel, $usuarioModel);
-    exit;
-}
-
-/**
- * Función para generar reporte PDF
- * NOTA: Requiere instalar FPDF o TCPDF
- * Comando: composer require setasign/fpdf
- */
-function generarReportePDF($tipo, $mes, $año, $prestamoModel, $libroModel, $usuarioModel) {
-    // TODO: Implementar generación de PDF
-    // Ejemplo básico (requiere FPDF):
-    /*
-    require_once __DIR__ . '/../vendor/autoload.php';
-    
-    use FPDF\FPDF;
-    
-    $pdf = new FPDF();
-    $pdf->AddPage();
-    $pdf->SetFont('Arial', 'B', 16);
-    $pdf->Cell(40, 10, 'Reporte Mensual de Biblioteca');
-    $pdf->Ln(20);
-    
-    // Agregar datos del reporte
-    $prestamos = $prestamoModel->getAll();
-    // ... más código para generar el PDF
-    
-    $pdf->Output('D', 'reporte_biblioteca_' . $mes . '_' . $año . '.pdf');
-    */
-    
-    // Por ahora, solo mostramos un mensaje
-    echo "Generación de PDF pendiente. Instala FPDF o TCPDF para habilitar esta funcionalidad.";
+    try {
+        switch ($tipoReporte) {
+            case 'mensual':
+                generarReporteMensualPDF($mes, $año, $prestamoModel, $libroModel, $usuarioModel);
+                break;
+            case 'prestamos':
+                generarReportePrestamosPDF($prestamoModel);
+                break;
+            case 'libros':
+                generarReporteLibrosPDF($libroModel);
+                break;
+            case 'usuarios':
+                generarReporteUsuariosPDF($usuarioModel);
+                break;
+            default:
+                generarReporteMensualPDF($mes, $año, $prestamoModel, $libroModel, $usuarioModel);
+        }
+        exit;
+    } catch (Exception $e) {
+        die("Error al generar PDF: " . $e->getMessage());
+    } catch (Error $e) {
+        die("Error fatal: " . $e->getMessage());
+    }
 }
 
 // Obtener datos para mostrar en la página

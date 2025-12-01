@@ -1,7 +1,4 @@
 <?php
-/**
- * Modelo de Usuario
- */
 require_once __DIR__ . '/../config/database.php';
 
 class Usuario {

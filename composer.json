@@ -1,0 +1,16 @@
+{
+    "name": "biblioteca/sistema-biblioteca",
+    "description": "Sistema Integral de Control de Biblioteca",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "setasign/fpdf": "^2.6",
+        "phpmailer/phpmailer": "^6.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
+

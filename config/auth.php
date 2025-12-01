@@ -1,11 +1,5 @@
 <?php
-/**
- * Funciones de autenticación y autorización
- */
 
-/**
- * Verificar si el usuario está autenticado
- */
 function verificarAutenticacion() {
     session_start();
     if (!isset($_SESSION['usuario_id'])) {
@@ -14,9 +8,6 @@ function verificarAutenticacion() {
     }
 }
 
-/**
- * Verificar si el usuario tiene un rol específico
- */
 function verificarRol($rolesPermitidos) {
     verificarAutenticacion();
     
@@ -30,9 +21,6 @@ function verificarRol($rolesPermitidos) {
     }
 }
 
-/**
- * Obtener información del usuario actual
- */
 function getUsuarioActual() {
     session_start();
     if (isset($_SESSION['usuario_id'])) {
@@ -46,9 +34,6 @@ function getUsuarioActual() {
     return null;
 }
 
-/**
- * Cerrar sesión
- */
 function cerrarSesion() {
     session_start();
     session_unset();

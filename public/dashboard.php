@@ -45,6 +45,37 @@ $usuarioActual = getUsuarioActual();
             </div>
         </div>
 
+        <!-- Menú de Navegación -->
+        <div class="table-container" style="margin-bottom: 20px;">
+            <h2>Menú de Gestión</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <a href="libros.php" class="btn btn-primary" style="text-align: center; padding: 20px;">
+                    <strong>📖 Libros</strong><br>
+                    <small>Gestionar libros</small>
+                </a>
+                <a href="autores.php" class="btn btn-primary" style="text-align: center; padding: 20px;">
+                    <strong>✍️ Autores</strong><br>
+                    <small>Gestionar autores</small>
+                </a>
+                <a href="usuarios.php" class="btn btn-primary" style="text-align: center; padding: 20px;">
+                    <strong>👥 Usuarios</strong><br>
+                    <small>Gestionar usuarios</small>
+                </a>
+                <a href="prestamos.php" class="btn btn-primary" style="text-align: center; padding: 20px;">
+                    <strong>📝 Préstamos</strong><br>
+                    <small>Gestionar préstamos</small>
+                </a>
+                <a href="reportes.php" class="btn btn-primary" style="text-align: center; padding: 20px;">
+                    <strong>📊 Reportes</strong><br>
+                    <small>Generar reportes PDF</small>
+                </a>
+                <a href="enviar-recordatorios.php" class="btn btn-primary" style="text-align: center; padding: 20px;">
+                    <strong>📧 Recordatorios</strong><br>
+                    <small>Enviar correos recordatorios</small>
+                </a>
+            </div>
+        </div>
+
         <!-- Estadísticas -->
         <div class="cards-grid">
             <div class="card">
@@ -133,58 +164,14 @@ $usuarioActual = getUsuarioActual();
     </div>
 
     <script>
-        // Gráfica de Préstamos
-        const prestamosCtx = document.getElementById('prestamosChart').getContext('2d');
-        new Chart(prestamosCtx, {
-            type: 'bar',
-            data: {
-                labels: ['Activos', 'Devueltos', 'Vencidos'],
-                datasets: [{
-                    label: 'Préstamos',
-                    data: [<?php echo $prestamosActivos; ?>, <?php echo $totalPrestamos - $prestamosActivos; ?>, <?php echo $prestamosVencidos; ?>],
-                    backgroundColor: [
-                        'rgba(102, 126, 234, 0.8)',
-                        'rgba(40, 167, 69, 0.8)',
-                        'rgba(220, 53, 69, 0.8)'
-                    ]
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    title: {
-                        display: true,
-                        text: 'Estado de Préstamos'
-                    }
-                }
-            }
-        });
-
-        // Gráfica de Estado de Libros
-        const estadoLibrosCtx = document.getElementById('estadoLibrosChart').getContext('2d');
-        new Chart(estadoLibrosCtx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Total Libros', 'Préstamos Activos'],
-                datasets: [{
-                    data: [<?php echo $totalLibros; ?>, <?php echo $prestamosActivos; ?>],
-                    backgroundColor: [
-                        'rgba(102, 126, 234, 0.8)',
-                        'rgba(255, 206, 86, 0.8)'
-                    ]
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    title: {
-                        display: true,
-                        text: 'Libros vs Préstamos'
-                    }
-                }
-            }
-        });
+        window.dashboardData = {
+            prestamosActivos: <?php echo $prestamosActivos; ?>,
+            totalPrestamos: <?php echo $totalPrestamos; ?>,
+            prestamosVencidos: <?php echo $prestamosVencidos; ?>,
+            totalLibros: <?php echo $totalLibros; ?>
+        };
     </script>
+    <script src="../assets/js/dashboard.js"></script>
 </body>
 </html>
 

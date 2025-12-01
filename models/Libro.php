@@ -1,7 +1,4 @@
 <?php
-/**
- * Modelo de Libro
- */
 require_once __DIR__ . '/../config/database.php';
 
 class Libro {
