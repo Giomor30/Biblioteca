@@ -41,14 +41,14 @@ if (in_array($usuarioActual['rol'], ['Administrador', 'Bibliotecario'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Sistema de Biblioteca</title>
+    <title>Dashboard - Biblioteca Digital</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>📚 Dashboard - Sistema de Biblioteca</h1>
+            <h1>📚 Dashboard - Biblioteca Digital</h1>
             <div class="user-info">
                 <span>Bienvenido, <strong><?php echo htmlspecialchars($usuarioActual['nombre']); ?></strong></span>
                 <span>(<?php echo htmlspecialchars($usuarioActual['rol']); ?>)</span>

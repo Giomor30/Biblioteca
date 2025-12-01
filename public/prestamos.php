@@ -84,7 +84,7 @@ $fechaDevolucion = date('Y-m-d', strtotime('+15 days'));
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestión de Préstamos - Sistema de Biblioteca</title>
+    <title>Gestión de Préstamos - Biblioteca Digital</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>

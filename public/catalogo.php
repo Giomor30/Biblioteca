@@ -70,7 +70,7 @@ $categorias = array_filter($categorias);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo de Libros - Sistema de Biblioteca</title>
+    <title>Catálogo de Libros - Biblioteca Digital</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -129,7 +129,7 @@ $categorias = array_filter($categorias);
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-top: 20px;">
                     <?php foreach ($libros as $libro): ?>
                         <div class="libro-card" style="background: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; transition: transform 0.3s;">
-                            <div style="height: 300px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                            <div style="height: 300px; background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
                                 <?php if ($libro['imagen_url']): ?>
                                     <img src="../<?php echo htmlspecialchars($libro['imagen_url']); ?>" 
                                          alt="<?php echo htmlspecialchars($libro['titulo']); ?>" 
@@ -176,7 +176,7 @@ $categorias = array_filter($categorias);
                                     <div style="display: flex; justify-content: space-between; align-items: center;">
                                         <div>
                                             <span style="font-size: 0.9em; color: #666;">Disponibles: </span>
-                                            <strong style="color: #667eea;"><?php echo $libro['ejemplares_disponibles']; ?>/<?php echo $libro['ejemplares_totales']; ?></strong>
+                                            <strong style="color: #06b6d4;"><?php echo $libro['ejemplares_disponibles']; ?>/<?php echo $libro['ejemplares_totales']; ?></strong>
                                         </div>
                                         <?php if ($usuarioActual['rol'] === 'Lector'): ?>
                                             <?php if ($libro['ejemplares_disponibles'] > 0): ?>

@@ -16,7 +16,7 @@ $prestamosUsuario = $prestamoModel->getByUsuario($usuarioActual['id']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mis Préstamos - Sistema de Biblioteca</title>
+    <title>Mis Préstamos - Biblioteca Digital</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>

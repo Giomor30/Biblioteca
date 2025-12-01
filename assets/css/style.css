@@ -10,7 +10,7 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
     min-height: 100vh;
     color: #333;
 }
@@ -38,7 +38,7 @@ body {
 
 .login-box h1 {
     text-align: center;
-    color: #667eea;
+    color: #06b6d4;
     margin-bottom: 10px;
     font-size: 2em;
 }
@@ -94,7 +94,7 @@ body {
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: #667eea;
+    border-color: #06b6d4;
 }
 
 .form-group textarea {
@@ -119,15 +119,15 @@ body {
 }
 
 .btn-primary {
-    background: #667eea;
+    background: #06b6d4;
     color: white;
     width: 100%;
 }
 
 .btn-primary:hover {
-    background: #5568d3;
+    background: #0891b2;
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 5px 15px rgba(6, 182, 212, 0.4);
 }
 
 .btn-secondary {
@@ -207,7 +207,7 @@ body {
 }
 
 .header h1 {
-    color: #667eea;
+    color: #06b6d4;
 }
 
 .user-info {
@@ -286,7 +286,7 @@ table tr:hover {
 }
 
 .card h3 {
-    color: #667eea;
+    color: #06b6d4;
     margin-bottom: 10px;
 }
 

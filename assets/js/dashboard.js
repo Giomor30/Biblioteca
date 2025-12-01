@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 label: 'Préstamos',
                 data: [prestamosActivos, totalPrestamos - prestamosActivos, prestamosVencidos],
                 backgroundColor: [
-                    'rgba(102, 126, 234, 0.8)',
+                    'rgba(6, 182, 212, 0.8)',
                     'rgba(40, 167, 69, 0.8)',
                     'rgba(220, 53, 69, 0.8)'
                 ]
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
             datasets: [{
                 data: [totalLibros, prestamosActivos],
                 backgroundColor: [
-                    'rgba(102, 126, 234, 0.8)',
+                    'rgba(6, 182, 212, 0.8)',
                     'rgba(255, 206, 86, 0.8)'
                 ]
             }]

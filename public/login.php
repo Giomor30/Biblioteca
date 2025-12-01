@@ -61,13 +61,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Sistema de Biblioteca</title>
+    <title>Login - Biblioteca Digital</title>
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
     <div class="login-container">
         <div class="login-box">
-            <h1>📚 Sistema de Biblioteca</h1>
+            <h1>📚 Biblioteca Digital</h1>
             <h2>Iniciar Sesión</h2>
             
             <?php if ($error): ?>
@@ -87,12 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
             </form>
-
-            <div class="login-info">
-                <p><strong>Usuario de prueba:</strong></p>
-                <p>Email: admin@biblioteca.com</p>
-                <p>Password: admin123</p>
-            </div>
         </div>
     </div>
 </body>
